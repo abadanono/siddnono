@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="siddnono world">
+<meta name="theme-color" content="#d63a6e">
+<title>siddnono world</title>
+<meta name="claude:search" content="A personal daily, weekly and monthly planner with a prayer tracker. Tasks earn a star when done and a broken heart when missed, with daily and weekly totals. Rose and plum mobile app style with an English and Turkish language switch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff4f7,#1b0d1a);--card:light-dark(#ffffff,#2a1628);--ink:light-dark(#2d1330,#fbe9f1);--soft:light-dark(#8a6a85,#c9a9c2);
+--rose:#d63a6e;--rose2:light-dark(#ffe0ea,#4a1f3b);--plum:light-dark(#3a1238,#120711);--gold:#f2a900;--line:light-dark(#f3d6e1,#3d2239)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+header{background:var(--plum);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 18px 22px;position:relative;overflow:hidden}
+header .in,main{max-width:620px;margin:0 auto}
+header .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font:800 34px/1.05 "Baloo 2",sans-serif;margin:0;letter-spacing:-.5px}
+h1 span{color:#ff8fb3}
+.proud{margin:8px 0 0;font-weight:800;color:#ffd166;display:flex;align-items:center;gap:6px}
+#lang{background:#ffffff1f;border:1px solid #ffffff40;color:#fff;border-radius:99px;padding:8px 14px;font-weight:800;min-height:44px}
+header svg.deco{position:absolute;pointer-events:none;right:-30px;bottom:-40px;width:180px;opacity:.13}
+main{padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+h2{font:800 24px/1.1 "Baloo 2",sans-serif;margin:6px 0 12px}
+h3{font-weight:800;font-size:17px;margin:0 0 8px}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 2px 14px #d63a6e14;border:1px solid var(--line)}
+.hero{background:var(--rose);color:#fff;border:0}
+.hero .big{font:800 40px/1 "Baloo 2",sans-serif}
+.hero small{opacity:.9}
+.tally{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.pill{background:#ffffff2a;border-radius:99px;padding:6px 12px;font-weight:800}
+.card .pill{background:var(--rose2)}
+.hero .pill{background:#ffffff2a}
+.bar{height:10px;border-radius:9px;background:#ffffff40;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:#ffd166;border-radius:9px;transition:width .3s}
+ul{list-style:none;margin:0;padding:0}
+.task{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.task .tx{flex:1;overflow-wrap:anywhere}
+.task.done .tx{color:var(--soft);text-decoration:line-through}
+.chk{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:24px}
+.chk .o{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--rose)}
+.del{width:36px;height:44px;color:var(--soft);font-size:20px;flex:none}
+.empty{color:var(--soft);padding:6px 0 4px;margin:0}
+form.add{display:flex;gap:8px;margin-top:10px}
+form.add input{flex:1;font-size:16px;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px;min-height:44px}
+form.add button{background:var(--rose);color:#fff;border-radius:14px;padding:0 16px;font-weight:800;min-height:44px;font-size:22px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.nav b{font-weight:800;text-align:center;flex:1}
+.nav button{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:20px;font-weight:800}
+.dayh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dayh .pts{font-weight:800;font-size:14px;white-space:nowrap}
+.today-tag{background:var(--rose);color:#fff;border-radius:99px;font-size:12px;padding:2px 8px;margin-inline-start:6px;vertical-align:middle}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .wd{font-size:12px;color:var(--soft);text-align:center;font-weight:800}
+.cal button{aspect-ratio:1/1.1;border-radius:12px;background:var(--bg);border:1.5px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:15px;padding:2px}
+.cal button small{font-size:11px;font-weight:700;line-height:1.1}
+.cal button.sel{border-color:var(--rose)}
+.cal button.now{background:var(--rose);color:#fff}
+.cal .blank{visibility:hidden}
+.pr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pr:last-child{border-bottom:0}
+.pr .nm{flex:1;font-weight:800}
+.pr .nm small{display:block;font-weight:600;color:var(--soft)}
+.pr .st{font-size:24px;width:30px;text-align:center}
+.seg{display:flex;gap:6px}
+.seg button{border-radius:12px;padding:0 12px;min-height:44px;font-weight:800;font-size:14px;border:1.5px solid var(--line);background:var(--bg)}
+.seg button.on.y{background:var(--rose);color:#fff;border-color:var(--rose)}
+.seg button.on.n{background:var(--plum);color:#fff;border-color:var(--plum)}
+.week7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.week7 div{background:var(--bg);border-radius:12px;padding:6px 2px;font-size:12px;font-weight:800}
+.week7.p5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.week7 div.now{outline:2px solid var(--rose)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--bg);border-radius:16px;padding:12px;text-align:center}
+.stat .n{font:800 34px/1 "Baloo 2",sans-serif}
+.stat .l{font-size:13px;color:var(--soft);font-weight:700}
+.rows .r{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px;font-weight:700}
+.rows .r span:first-child{width:5.5em;flex:none}
+.rows .track{flex:1;height:14px;background:var(--bg);border-radius:9px;overflow:hidden;display:flex}
+.rows .track i{display:block;height:100%}
+.rows .track .s{background:var(--gold)}.rows .track .h{background:var(--rose)}
+svg.rug{width:1.25em;height:1.25em;vertical-align:-.3em}
+.msg{text-align:center;font:800 20px/1.2 "Baloo 2",sans-serif;color:var(--rose);margin:4px 0}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs .w{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:620px;width:100%}
+nav.tabs button{padding:8px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;color:var(--soft);min-height:56px}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button.on{color:var(--rose)}
+.modal{position:fixed;inset:0;background:#1b0d1acc;display:grid;place-items:center;padding:20px;z-index:9}
+.modal .card{max-width:420px;width:100%;text-align:center;padding:24px}
+.modal .em{font-size:54px;line-height:1}
+.btn{background:var(--rose);color:#fff;border-radius:14px;padding:12px 22px;font-weight:800;min-height:44px;margin-top:14px}
+.note{font-size:13px;color:var(--soft);text-align:center;margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="row"><h1>siddnono <span>world</span></h1><button id="lang" aria-label="Language">TR</button></div>
+  <p class="proud"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ff8fb3"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.1 1.8-1.9 3.3-3.1 5.4-3.1 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>abada nono proud of you</p>
+</div>
+<svg class="deco" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+</header>
+<main id="app"></main>
+<nav class="tabs"><div class="w" id="tabs"></div></nav>
+<div id="modal"></div>
+<script>
+{
+const T={
+en:{today:"Today",week:"Week",month:"Month",prayer:"Prayer",summary:"Summary",hi:"Hi Nola",add:"Add a task…",addW:"Add a goal for this week…",addM:"Add a goal for this month…",
+none:"Nothing planned yet.",tasks:"Tasks",stars:"Stars",hearts:"Broken hearts",weekGoals:"Goals of the week",monthGoals:"Goals of the month",
+weekOf:"Week of",dayEnd:"End of day summary",allDone:"All done! abada nono proud of you",left:"left today",prayed:"Prayed",missed:"Missed",
+prayersToday:"Prayers",thisWeek:"This week",lastWeek:"Last week",yesterday:"Yesterday's summary",weekly:"Weekly summary",ok:"Okay",
+tasksL:"Tasks",prayersL:"Prayers",keep:"Keep shining, Nola!",pending:"pending",tip:"Unchecked tasks turn into a broken heart when the day ends.",
+names:["Fajr","Dhuhr","Asr","Maghrib","Isha"],wd:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],loc:"en-GB",del:"Delete",lastDays:"Last 7 days"},
+tr:{today:"Bugün",week:"Hafta",month:"Ay",prayer:"Namaz",summary:"Özet",hi:"Merhaba Nola",add:"Görev ekle…",addW:"Bu haftaya hedef ekle…",addM:"Bu aya hedef ekle…",
+none:"Henüz plan yok.",tasks:"Görevler",stars:"Yıldızlar",hearts:"Kırık kalpler",weekGoals:"Haftanın hedefleri",monthGoals:"Ayın hedefleri",
+weekOf:"Hafta:",dayEnd:"Gün sonu özeti",allDone:"Hepsi bitti! abada nono proud of you",left:"bugün kaldı",prayed:"Kıldım",missed:"Kaçırdım",
+prayersToday:"Namazlar",thisWeek:"Bu hafta",lastWeek:"Geçen hafta",yesterday:"Dünün özeti",weekly:"Haftalık özet",ok:"Tamam",
+tasksL:"Görevler",prayersL:"Namazlar",keep:"Parlamaya devam, Nola!",pending:"bekliyor",tip:"İşaretlenmeyen görevler gün bitince kırık kalbe dönüşür.",
+names:["Sabah","Öğle","İkindi","Akşam","Yatsı"],wd:["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],loc:"tr-TR",del:"Sil",lastDays:"Son 7 gün"}};
+const STAR="⭐",HEART="💔",RUG="<svg class=\"rug\" viewBox=\"0 0 24 24\" aria-label=\"prayed\"><path d=\"M7 1v3M10 1v3M14 1v3M17 1v3M7 20v3M10 20v3M14 20v3M17 20v3\" stroke=\"#c9a227\" stroke-width=\"1.4\"/><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1.5\" fill=\"#1f7a5a\"/><rect x=\"7\" y=\"5\" width=\"10\" height=\"14\" rx=\"1\" fill=\"none\" stroke=\"#f2c94c\" stroke-width=\"1.2\"/><path d=\"M9 12V9.5a3 3 0 0 1 6 0V12\" fill=\"#b8323c\" stroke=\"#f2c94c\" stroke-width=\"1\"/><path d=\"M9 15h6\" stroke=\"#f2c94c\" stroke-width=\"1\"/></svg>",CRY="😢",KEY="siddnono_v1";
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=Object.assign({d:{},w:{},m:{},p:{},lang:"en",seen:{}},S||{});
+if(!S.start){const n=new Date();S.start=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const t=k=>T[S.lang][k];
+const pad=n=>String(n).padStart(2,"0");
+const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d||1)};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());return add(x,-((x.getDay()+6)%7))};
+const ym=d=>d.getFullYear()+"-"+pad(d.getMonth()+1);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(d,o)=>d.toLocaleDateString(t("loc"),o);
+let view="today",wOff=0,mOff=0,pOff=0,selDay=null;
+const now=()=>new Date(),todayK=()=>key(now());
+// is a period over?
+const over=(s,k)=>{const tk=todayK();if(s==="d")return k<tk;if(s==="w")return key(add(parse(k),6))<tk;return k<ym(now())};
+const st=(s,k,x)=>x.done?"star":over(s,k)?"heart":"pend";
+function score(s,k){let a=0,b=0,p=0;for(const x of S[s][k]||[]){const v=st(s,k,x);v==="star"?a++:v==="heart"?b++:p++}return{s:a,h:b,p}}
+const PK=["f","d","a","m","i"];
+function pscore(k){const r=S.p[k]||{};if(k<S.start&&!S.p[k])return{s:0,h:0,p:0};let a=0,b=0,p=0;for(const n of PK){if(r[n]===1)a++;else if(r[n]===0||k<todayK())b++;else p++}return{s:a,h:b,p}}
+function weekScore(mon){let ts=0,th=0,ps=0,ph=0;for(let i=0;i<7;i++){const k=key(add(mon,i));if(k>todayK())break;const a=score("d",k),b=pscore(k);ts+=a.s;th+=a.h;ps+=b.s;ph+=b.h}
+const w=score("w",key(mon));return{ts:ts+w.s,th:th+w.h,ps,ph}}
+const ico=v=>v==="star"?STAR:v==="heart"?HEART:'<span class="o"></span>';
+function list(s,k,ph){const items=S[s][k]||[];
+return `<ul>${items.length?items.map(x=>{const v=st(s,k,x);return `<li class="task ${x.done?"done":""}"><button class="chk" data-act="tog" data-s="${s}" data-k="${k}" data-i="${x.id}" aria-label="toggle">${ico(v)}</button><span class="tx">${esc(x.t)}</span><button class="del" data-act="del" data-s="${s}" data-k="${k}" data-i="${x.id}" aria-label="${t("del")}">×</button></li>`}).join(""):`<li><p class="empty">${t("none")}</p></li>`}</ul>
+<form class="add" data-s="${s}" data-k="${k}"><input placeholder="${ph||t("add")}" maxlength="140" enterkeyhint="done"><button aria-label="add">+</button></form>`}
+const pts=(r,a=STAR,b=HEART)=>`<span class="pts">${a} ${r.s} &nbsp;${b} ${r.h}</span>`;
+
+function vToday(){const k=todayK(),r=score("d",k),pr=pscore(k),tot=r.s+r.h+r.p,d=now();
+const pct=tot?Math.round(r.s/tot*100):0;const done=tot&&r.s===tot;
+return `<div class="card hero"><small>${fmt(d,{weekday:"long",day:"numeric",month:"long"})}</small>
+<div class="big">${t("hi")}</div>
+<div class="tally"><span class="pill">${STAR} ${r.s}</span><span class="pill">${r.p} ${t("left")}</span><span class="pill">${HEART} ${r.h}</span></div>
+<div class="bar"><i style="width:${pct}%"></i></div></div>
+${done?`<p class="msg">${t("allDone")} ${STAR}</p>`:""}
+<div class="card"><h3>${t("tasks")}</h3>${list("d",k)}<p class="note">${t("tip")}</p></div>
+<div class="card"><div class="dayh"><h3>${t("prayersToday")}</h3>${pts(pr,RUG,CRY)}</div>
+<div class="week7 p5">${PK.map((n,i)=>{const v=(S.p[k]||{})[n];return `<div>${t("names")[i]}<br><span style="font-size:20px">${v===1?RUG:v===0?CRY:"·"}</span></div>`}).join("")}</div></div>
+<div class="card"><h3>${t("dayEnd")}</h3><div class="grid2">
+<div class="stat"><div class="n">${r.s+pr.s}</div><div class="l">${STAR} ${t("stars")}</div></div>
+<div class="stat"><div class="n">${r.h+pr.h}</div><div class="l">${HEART} ${t("hearts")}</div></div></div>
+<p class="note">${r.p+pr.p} ${t("pending")}</p></div>`}
+
+function vWeek(){const mon=add(monday(now()),wOff*7),mk=key(mon),ws=weekScore(mon);
+let h=`<div class="nav"><button data-act="w" data-v="-1">‹</button><b>${t("weekOf")} ${fmt(mon,{day:"numeric",month:"short"})} – ${fmt(add(mon,6),{day:"numeric",month:"short"})}</b><button data-act="w" data-v="1">›</button></div>
+<div class="card"><div class="dayh"><h3>${t("weekGoals")}</h3>${pts(score("w",mk))}</div>${list("w",mk,t("addW"))}</div>`;
+for(let i=0;i<7;i++){const d=add(mon,i),k=key(d);
+h+=`<div class="card"><div class="dayh"><h3>${fmt(d,{weekday:"long",day:"numeric"})}${k===todayK()?`<span class="today-tag">${t("today")}</span>`:""}</h3>${pts(score("d",k))}</div>${list("d",k)}</div>`}
+return h}
+
+function vMonth(){const n=now(),first=new Date(n.getFullYear(),n.getMonth()+mOff,1),mk=ym(first),days=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+if(!selDay||selDay.slice(0,7)!==mk)selDay=mOff?key(first):todayK();
+let c=t("wd").map(w=>`<div class="wd">${w}</div>`).join("")+'<div class="blank"></div>'.repeat((first.getDay()+6)%7);
+for(let i=1;i<=days;i++){const k=mk+"-"+pad(i),r=score("d",k),cnt=(S.d[k]||[]).length;
+c+=`<button data-act="sel" data-k="${k}" class="${k===selDay?"sel":""} ${k===todayK()?"now":""}">${i}<small>${cnt?(r.s?STAR+r.s:"")+(r.h?HEART+r.h:"")+(r.p?" •"+r.p:""):""}</small></button>`}
+return `<div class="nav"><button data-act="m" data-v="-1">‹</button><b>${fmt(first,{month:"long",year:"numeric"})}</b><button data-act="m" data-v="1">›</button></div>
+<div class="card"><div class="cal">${c}</div></div>
+<div class="card"><div class="dayh"><h3>${fmt(parse(selDay),{weekday:"long",day:"numeric",month:"long"})}</h3>${pts(score("d",selDay))}</div>${list("d",selDay)}</div>
+<div class="card"><div class="dayh"><h3>${t("monthGoals")}</h3>${pts(score("m",mk))}</div>${list("m",mk,t("addM"))}</div>`}
+
+function vPrayer(){const d=add(now(),pOff),k=key(d),r=S.p[k]||{},ps=pscore(k),mon=monday(d);
+return `<div class="nav"><button data-act="p" data-v="-1">‹</button><b>${fmt(d,{weekday:"long",day:"numeric",month:"long"})}</b><button data-act="p" data-v="1" ${pOff>=0?"disabled style=opacity:.3":""}>›</button></div>
+<div class="card"><div class="dayh"><h3>${t("prayersToday")}</h3>${pts(ps,RUG,CRY)}</div>
+${PK.map((n,i)=>{const v=r[n];const auto=v===undefined&&k<todayK()&&(k>=S.start||S.p[k]);return `<div class="pr"><span class="st">${v===1?RUG:v===0||auto?CRY:""}</span><span class="nm">${t("names")[i]}</span>
+<div class="seg"><button class="y ${v===1?"on":""}" data-act="pr" data-k="${k}" data-n="${n}" data-v="1">${t("prayed")}</button><button class="n ${v===0?"on":""}" data-act="pr" data-k="${k}" data-n="${n}" data-v="0">${t("missed")}</button></div></div>`}).join("")}</div>
+<div class="card"><h3>${t("thisWeek")}</h3><div class="week7">${[0,1,2,3,4,5,6].map(i=>{const dk=key(add(mon,i)),s=dk>todayK()?null:pscore(dk);return `<div class="${dk===todayK()?"now":""}">${t("wd")[i]}<br>${s?RUG+s.s+"<br>"+CRY+s.h:"–"}</div>`}).join("")}</div></div>`}
+
+function bars(rows){const m=Math.max(1,...rows.map(r=>r.s+r.h));return `<div class="rows">${rows.map(r=>`<div class="r"><span>${r.l}</span><div class="track"><i class="s" style="width:${r.s/m*100}%"></i><i class="h" style="width:${r.h/m*100}%"></i></div><span>${r.a||STAR}${r.s} ${r.b||HEART}${r.h}</span></div>`).join("")}</div>`}
+function wcard(title,w){return `<div class="card"><h3>${title}</h3><div class="grid2">
+<div class="stat"><div class="n">${w.ts+w.ps}</div><div class="l">${STAR} ${t("stars")}</div></div>
+<div class="stat"><div class="n">${w.th+w.ph}</div><div class="l">${HEART} ${t("hearts")}</div></div></div>
+${bars([{l:t("tasksL"),s:w.ts,h:w.th},{l:t("prayersL"),s:w.ps,h:w.ph,a:RUG,b:CRY}])}</div>`}
+function vSummary(){const mon=monday(now());const days=[];for(let i=6;i>=0;i--){const d=add(now(),-i),k=key(d),a=score("d",k),b=pscore(k);days.push({l:fmt(d,{weekday:"short",day:"numeric"}),s:a.s+b.s,h:a.h+b.h})}
+return `<p class="msg">abada nono proud of you</p><p class="note" style="margin-bottom:14px">${t("keep")}</p>
+${wcard(t("thisWeek"),weekScore(mon))}${wcard(t("lastWeek"),weekScore(add(mon,-7)))}
+<div class="card"><h3>${t("lastDays")}</h3>${bars(days)}</div>`}
+
+const ICONS={today:'<path d="M12 3l2.6 5.9 6.4.6-4.9 4.3 1.5 6.3L12 16.8 6.4 20.1l1.5-6.3L3 9.5l6.4-.6z"/>',
+week:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+month:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 14h2M14 14h2M8 18h2M14 18h2"/>',
+prayer:'<path d="M12 3a7 7 0 1 0 7 10.5A6 6 0 0 1 12 3z"/><path d="M18 4l.7 1.6 1.6.7-1.6.7L18 8.6l-.7-1.6-1.6-.7 1.6-.7z"/>',
+summary:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+const V={today:vToday,week:vWeek,month:vMonth,prayer:vPrayer,summary:vSummary};
+function render(){document.documentElement.lang=S.lang;
+document.getElementById("lang").textContent=S.lang==="en"?"TR":"EN";
+document.getElementById("app").innerHTML=V[view]();
+document.getElementById("tabs").innerHTML=Object.keys(V).map(v=>`<button data-act="tab" data-v="${v}" class="${v===view?"on":""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[v]}</svg>${t(v)}</button>`).join("")}
+
+function modal(title,emo,r,extra){document.getElementById("modal").innerHTML=`<div class="modal"><div class="card"><div class="em">${emo}</div><h2>${title}</h2>
+<div class="grid2"><div class="stat"><div class="n">${r.s}</div><div class="l">${STAR} ${t("stars")}</div></div><div class="stat"><div class="n">${r.h}</div><div class="l">${HEART} ${t("hearts")}</div></div></div>
+${extra||""}<p class="msg" style="margin-top:14px">abada nono proud of you</p><button class="btn" data-act="close">${t("ok")}</button></div></div>`}
+function checkPopups(){const tk=todayK();if(S.seen.day===tk)return;
+const lastMon=key(add(monday(now()),-7));
+const y=key(add(now(),-1)),a=score("d",y),b=pscore(y),hasY=(S.d[y]||[]).length||S.p[y];
+S.seen.day=tk;
+if(S.seen.week!==lastMon&&Object.keys(S.d).concat(Object.keys(S.p)).some(k=>k>=lastMon&&k<key(monday(now())))){S.seen.week=lastMon;const w=weekScore(parse(lastMon));
+modal(t("weekly"),"🏆",{s:w.ts+w.ps,h:w.th+w.ph},bars([{l:t("tasksL"),s:w.ts,h:w.th},{l:t("prayersL"),s:w.ps,h:w.ph,a:RUG,b:CRY}]))}
+else if(hasY)modal(t("yesterday"),a.s+b.s>=a.h+b.h?"🌟":"💗",{s:a.s+b.s,h:a.h+b.h},bars([{l:t("tasksL"),s:a.s,h:a.h},{l:t("prayersL"),s:b.s,h:b.h,a:RUG,b:CRY}]));
+save()}
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const{act,s,k,i,v,n}=b.dataset;
+if(act==="tab"){view=v;scrollTo(0,0)}
+else if(act==="tog"){const x=(S[s][k]||[]).find(x=>x.id==i);if(x)x.done=!x.done;save()}
+else if(act==="del"){S[s][k]=(S[s][k]||[]).filter(x=>x.id!=i);if(!S[s][k].length)delete S[s][k];save()}
+else if(act==="w")wOff+=+v;else if(act==="m")mOff+=+v;
+else if(act==="p"){pOff=Math.min(0,pOff+ +v)}
+else if(act==="sel")selDay=k;
+else if(act==="pr"){S.p[k]=S.p[k]||{};S.p[k][n]=S.p[k][n]===+v?undefined:+v;save()}
+else if(act==="close"){document.getElementById("modal").innerHTML="";return}
+render()});
+document.addEventListener("submit",e=>{e.preventDefault();const f=e.target,inp=f.querySelector("input"),txt=inp.value.trim();if(!txt)return;
+const{s,k}=f.dataset;(S[s][k]=S[s][k]||[]).push({id:Date.now()+""+Math.floor(Math.random()*1e3),t:txt,done:false});save();render();
+const nf=document.querySelector(`form.add[data-s="${s}"][data-k="${k}"] input`);if(nf)nf.focus()});
+document.getElementById("lang").addEventListener("click",()=>{S.lang=S.lang==="en"?"tr":"en";save();render()});
+let lastK=todayK();setInterval(()=>{if(todayK()!==lastK){lastK=todayK();render();checkPopups()}},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();checkPopups()}});
+save();render();checkPopups();
+}
+</script>
+</body>
+</html>
