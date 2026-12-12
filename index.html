@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="siddnono world">
 <meta name="theme-color" content="#d63a6e">
 <title>siddnono world</title>
-<meta name="claude:search" content="A personal daily, weekly and monthly planner with a prayer tracker. Tasks earn a star when done and a broken heart when missed, with daily and weekly totals. Rose and plum mobile app style with an English and Turkish language switch.">
+<meta name="claude:search" content="A personal daily, weekly and monthly planner with a prayer tracker. Tasks earn a star when done and a broken heart when missed, with daily and weekly totals. Reward boxes unlock with stars. Rose and plum mobile app style with an English and Turkish language switch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -90,6 +90,15 @@ form.add button{background:var(--rose);color:#fff;border-radius:14px;padding:0 1
 .rows .track i{display:block;height:100%}
 .rows .track .s{background:var(--gold)}.rows .track .h{background:var(--rose)}
 svg.rug{width:1.25em;height:1.25em;vertical-align:-.3em}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.box{border-radius:18px;padding:14px 10px;text-align:center;background:var(--plum);color:#fff;border:0;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:150px;justify-content:center}
+.box svg{width:56px;height:56px}
+.box .need{font-size:13px;opacity:.85}
+.box .pb{width:100%;height:8px;border-radius:9px;background:#ffffff30;overflow:hidden}.box .pb i{display:block;height:100%;background:#ffd166}
+.box.ready{background:var(--gold);color:#2d1330;animation:wig 1.2s ease-in-out infinite}
+.box.open{background:var(--rose2);color:var(--ink)}
+.box .prize{font-size:44px;line-height:1}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
 .msg{text-align:center;font:800 20px/1.2 "Baloo 2",sans-serif;color:var(--rose);margin:4px 0}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav.tabs .w{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:620px;width:100%}
@@ -122,13 +131,13 @@ none:"Nothing planned yet.",tasks:"Tasks",stars:"Stars",hearts:"Broken hearts",w
 weekOf:"Week of",dayEnd:"End of day summary",allDone:"All done! abada nono proud of you",left:"left today",prayed:"Prayed",missed:"Missed",
 prayersToday:"Prayers",thisWeek:"This week",lastWeek:"Last week",yesterday:"Yesterday's summary",weekly:"Weekly summary",ok:"Okay",
 tasksL:"Tasks",prayersL:"Prayers",keep:"Keep shining, Nola!",pending:"pending",tip:"Unchecked tasks turn into a broken heart when the day ends.",
-names:["Fajr","Dhuhr","Asr","Maghrib","Isha"],wd:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],loc:"en-GB",del:"Delete",lastDays:"Last 7 days"},
+names:["Fajr","Dhuhr","Asr","Maghrib","Isha"],wd:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],loc:"en-GB",del:"Delete",lastDays:"Last 7 days",rewards:"Reward boxes",total:"Total stars",locked:"Collect",tapOpen:"Tap to open!",won1:"You won a coffee! I'll order it to your home.",won2:"You won a burger meal!",prizeTitle:"Surprise!"},
 tr:{today:"Bugün",week:"Hafta",month:"Ay",prayer:"Namaz",summary:"Özet",hi:"Merhaba Nola",add:"Görev ekle…",addW:"Bu haftaya hedef ekle…",addM:"Bu aya hedef ekle…",
 none:"Henüz plan yok.",tasks:"Görevler",stars:"Yıldızlar",hearts:"Kırık kalpler",weekGoals:"Haftanın hedefleri",monthGoals:"Ayın hedefleri",
 weekOf:"Hafta:",dayEnd:"Gün sonu özeti",allDone:"Hepsi bitti! abada nono proud of you",left:"bugün kaldı",prayed:"Kıldım",missed:"Kaçırdım",
 prayersToday:"Namazlar",thisWeek:"Bu hafta",lastWeek:"Geçen hafta",yesterday:"Dünün özeti",weekly:"Haftalık özet",ok:"Tamam",
 tasksL:"Görevler",prayersL:"Namazlar",keep:"Parlamaya devam, Nola!",pending:"bekliyor",tip:"İşaretlenmeyen görevler gün bitince kırık kalbe dönüşür.",
-names:["Sabah","Öğle","İkindi","Akşam","Yatsı"],wd:["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],loc:"tr-TR",del:"Sil",lastDays:"Son 7 gün"}};
+names:["Sabah","Öğle","İkindi","Akşam","Yatsı"],wd:["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],loc:"tr-TR",del:"Sil",lastDays:"Son 7 gün",rewards:"Ödül kutuları",total:"Toplam yıldız",locked:"Topla",tapOpen:"Açmak için dokun!",won1:"Bir kahve kazandın! Evine sipariş edeceğim.",won2:"Bir burger menü kazandın!",prizeTitle:"Sürpriz!"}};
 const STAR="⭐",HEART="💔",RUG="<svg class=\"rug\" viewBox=\"0 0 24 24\" aria-label=\"prayed\"><path d=\"M7 1v3M10 1v3M14 1v3M17 1v3M7 20v3M10 20v3M14 20v3M17 20v3\" stroke=\"#c9a227\" stroke-width=\"1.4\"/><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1.5\" fill=\"#1f7a5a\"/><rect x=\"7\" y=\"5\" width=\"10\" height=\"14\" rx=\"1\" fill=\"none\" stroke=\"#f2c94c\" stroke-width=\"1.2\"/><path d=\"M9 12V9.5a3 3 0 0 1 6 0V12\" fill=\"#b8323c\" stroke=\"#f2c94c\" stroke-width=\"1\"/><path d=\"M9 15h6\" stroke=\"#f2c94c\" stroke-width=\"1\"/></svg>",CRY="😢",KEY="siddnono_v1";
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S=Object.assign({d:{},w:{},m:{},p:{},lang:"en",seen:{}},S||{});
@@ -167,6 +176,7 @@ return `<div class="card hero"><small>${fmt(d,{weekday:"long",day:"numeric",mont
 <div class="bar"><i style="width:${pct}%"></i></div></div>
 ${done?`<p class="msg">${t("allDone")} ${STAR}</p>`:""}
 <div class="card"><h3>${t("tasks")}</h3>${list("d",k)}<p class="note">${t("tip")}</p></div>
+${vBoxes()}
 <div class="card"><div class="dayh"><h3>${t("prayersToday")}</h3>${pts(pr,RUG,CRY)}</div>
 <div class="week7 p5">${PK.map((n,i)=>{const v=(S.p[k]||{})[n];return `<div>${t("names")[i]}<br><span style="font-size:20px">${v===1?RUG:v===0?CRY:"·"}</span></div>`}).join("")}</div></div>
 <div class="card"><h3>${t("dayEnd")}</h3><div class="grid2">
@@ -205,9 +215,18 @@ function wcard(title,w){return `<div class="card"><h3>${title}</h3><div class="g
 ${bars([{l:t("tasksL"),s:w.ts,h:w.th},{l:t("prayersL"),s:w.ps,h:w.ph,a:RUG,b:CRY}])}</div>`}
 function vSummary(){const mon=monday(now());const days=[];for(let i=6;i>=0;i--){const d=add(now(),-i),k=key(d),a=score("d",k),b=pscore(k);days.push({l:fmt(d,{weekday:"short",day:"numeric"}),s:a.s+b.s,h:a.h+b.h})}
 return `<p class="msg">abada nono proud of you</p><p class="note" style="margin-bottom:14px">${t("keep")}</p>
-${wcard(t("thisWeek"),weekScore(mon))}${wcard(t("lastWeek"),weekScore(add(mon,-7)))}
+${vBoxes()}${wcard(t("thisWeek"),weekScore(mon))}${wcard(t("lastWeek"),weekScore(add(mon,-7)))}
 <div class="card"><h3>${t("lastDays")}</h3>${bars(days)}</div>`}
 
+const BOXES=[{id:"b1",need:50,prize:"☕",w:"won1"},{id:"b2",need:150,prize:"🍔",w:"won2"}];
+function totalStars(){let n=0;for(const s of ["d","w","m"])for(const k in S[s])for(const x of S[s][k])if(x.done)n++;for(const k in S.p)for(const q of PK)if(S.p[k][q]===1)n++;return n}
+const LOCK='<svg viewBox="0 0 64 64"><rect x="6" y="24" width="52" height="34" rx="5" fill="#d63a6e"/><rect x="4" y="16" width="56" height="12" rx="4" fill="#ff8fb3"/><rect x="28" y="16" width="8" height="42" fill="#ffd166"/><circle cx="32" cy="40" r="7" fill="#3a1238"/><rect x="30.5" y="40" width="3" height="8" rx="1.5" fill="#3a1238"/></svg>';
+const GIFT='<svg viewBox="0 0 64 64"><rect x="6" y="26" width="52" height="32" rx="5" fill="#d63a6e"/><rect x="2" y="16" width="60" height="12" rx="4" fill="#ff8fb3" transform="rotate(-12 32 22)"/><rect x="28" y="26" width="8" height="32" fill="#ffd166"/></svg>';
+function vBoxes(){S.opened=S.opened||{};const n=totalStars();
+return `<div class="card"><div class="dayh"><h3>${t("rewards")}</h3><span class="pts">${t("total")}: ${STAR} ${n}</span></div><div class="boxes">${BOXES.map(b=>{
+if(S.opened[b.id])return `<button class="box open" data-act="box" data-v="${b.id}"><span class="prize">${b.prize}</span>${t(b.w)}</button>`;
+if(n>=b.need)return `<button class="box ready" data-act="box" data-v="${b.id}">${GIFT}${t("tapOpen")}</button>`;
+return `<div class="box">${LOCK}<span>${t("locked")} ${b.need} ${STAR}</span><span class="pb"><i style="width:${n/b.need*100}%"></i></span><span class="need">${n} / ${b.need}</span></div>`}).join("")}</div></div>`}
 const ICONS={today:'<path d="M12 3l2.6 5.9 6.4.6-4.9 4.3 1.5 6.3L12 16.8 6.4 20.1l1.5-6.3L3 9.5l6.4-.6z"/>',
 week:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 month:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 14h2M14 14h2M8 18h2M14 18h2"/>',
@@ -239,6 +258,7 @@ else if(act==="w")wOff+=+v;else if(act==="m")mOff+=+v;
 else if(act==="p"){pOff=Math.min(0,pOff+ +v)}
 else if(act==="sel")selDay=k;
 else if(act==="pr"){S.p[k]=S.p[k]||{};S.p[k][n]=S.p[k][n]===+v?undefined:+v;save()}
+else if(act==="box"){const b=BOXES.find(x=>x.id===v);S.opened=S.opened||{};if(!S.opened[v]&&totalStars()<b.need)return;S.opened[v]=1;save();render();document.getElementById("modal").innerHTML=`<div class="modal"><div class="card"><div class="em" style="font-size:80px">${b.prize}</div><h2>${t("prizeTitle")}</h2><p class="msg">${t(b.w)}</p><p class="msg" style="margin-top:14px">abada nono proud of you</p><button class="btn" data-act="close">${t("ok")}</button></div></div>`;return}
 else if(act==="close"){document.getElementById("modal").innerHTML="";return}
 render()});
 document.addEventListener("submit",e=>{e.preventDefault();const f=e.target,inp=f.querySelector("input"),txt=inp.value.trim();if(!txt)return;
