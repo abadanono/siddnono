@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="siddnono world">
 <meta name="theme-color" content="#d63a6e">
 <title>siddnono world</title>
-<meta name="claude:search" content="A personal daily, weekly and monthly planner with a prayer tracker. Tasks earn a star when done and a broken heart when missed, with daily and weekly totals. Reward boxes unlock with stars. Rose and plum mobile app style with an English and Turkish language switch.">
+<meta name="claude:search" content="A personal daily, weekly and monthly planner with a prayer tracker. Tasks earn a star when done and a broken heart when missed, with daily and weekly totals. Reward boxes unlock with stars. Prayers grow trees in a small garden. Rose and plum mobile app style with an English and Turkish language switch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -99,6 +99,13 @@ svg.rug{width:1.25em;height:1.25em;vertical-align:-.3em}
 .box.open{background:var(--rose2);color:var(--ink)}
 .box .prize{font-size:44px;line-height:1}
 @keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.farm{border-radius:16px;overflow:hidden;background:linear-gradient(#bfe6ff 0,#e6f6ff 38%,#8fd16a 38%,#6fbf4a 100%);padding:14px 10px 10px;position:relative}
+.farm .sun{position:absolute;top:8px;right:14px;width:34px;height:34px;border-radius:50%;background:#ffd166;box-shadow:0 0 0 6px #ffd16655}
+.farm .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:2px 4px;margin-top:26px}
+.farm svg{width:100%;height:auto;display:block}
+.farm .new{animation:grow .6s ease-out}
+@keyframes grow{from{transform:scale(.2);transform-origin:bottom}to{transform:scale(1)}}
+.farm .emptyf{background:#ffffffb0;border-radius:12px;padding:10px;text-align:center;font-weight:700;color:#2d4a1f;margin-top:26px}
 .msg{text-align:center;font:800 20px/1.2 "Baloo 2",sans-serif;color:var(--rose);margin:4px 0}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav.tabs .w{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:620px;width:100%}
@@ -131,13 +138,13 @@ none:"Nothing planned yet.",tasks:"Tasks",stars:"Stars",hearts:"Broken hearts",w
 weekOf:"Week of",dayEnd:"End of day summary",allDone:"All done! abada nono proud of you",left:"left today",prayed:"Prayed",missed:"Missed",
 prayersToday:"Prayers",thisWeek:"This week",lastWeek:"Last week",yesterday:"Yesterday's summary",weekly:"Weekly summary",ok:"Okay",
 tasksL:"Tasks",prayersL:"Prayers",keep:"Keep shining, Nola!",pending:"pending",tip:"Unchecked tasks turn into a broken heart when the day ends.",
-names:["Fajr","Dhuhr","Asr","Maghrib","Isha"],wd:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],loc:"en-GB",del:"Delete",lastDays:"Last 7 days",rewards:"Reward boxes",total:"Total stars",locked:"Collect",tapOpen:"Tap to open!",won1:"You won a coffee! I'll order it to your home.",won2:"You won a burger meal!",prizeTitle:"Surprise!"},
+names:["Fajr","Dhuhr","Asr","Maghrib","Isha"],wd:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],loc:"en-GB",del:"Delete",lastDays:"Last 7 days",farm:"My little garden",farmEmpty:"Pray to plant your first tree.",grown:"trees",wilted:"wilted",rewards:"Reward boxes",total:"Total stars",locked:"Collect",tapOpen:"Tap to open!",won1:"You won a coffee! I'll order it to your home.",won2:"You won a burger meal!",prizeTitle:"Surprise!"},
 tr:{today:"Bugün",week:"Hafta",month:"Ay",prayer:"Namaz",summary:"Özet",hi:"Merhaba Nola",add:"Görev ekle…",addW:"Bu haftaya hedef ekle…",addM:"Bu aya hedef ekle…",
 none:"Henüz plan yok.",tasks:"Görevler",stars:"Yıldızlar",hearts:"Kırık kalpler",weekGoals:"Haftanın hedefleri",monthGoals:"Ayın hedefleri",
 weekOf:"Hafta:",dayEnd:"Gün sonu özeti",allDone:"Hepsi bitti! abada nono proud of you",left:"bugün kaldı",prayed:"Kıldım",missed:"Kaçırdım",
 prayersToday:"Namazlar",thisWeek:"Bu hafta",lastWeek:"Geçen hafta",yesterday:"Dünün özeti",weekly:"Haftalık özet",ok:"Tamam",
 tasksL:"Görevler",prayersL:"Namazlar",keep:"Parlamaya devam, Nola!",pending:"bekliyor",tip:"İşaretlenmeyen görevler gün bitince kırık kalbe dönüşür.",
-names:["Sabah","Öğle","İkindi","Akşam","Yatsı"],wd:["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],loc:"tr-TR",del:"Sil",lastDays:"Son 7 gün",rewards:"Ödül kutuları",total:"Toplam yıldız",locked:"Topla",tapOpen:"Açmak için dokun!",won1:"Bir kahve kazandın! Evine sipariş edeceğim.",won2:"Bir burger menü kazandın!",prizeTitle:"Sürpriz!"}};
+names:["Sabah","Öğle","İkindi","Akşam","Yatsı"],wd:["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],loc:"tr-TR",del:"Sil",lastDays:"Son 7 gün",farm:"Küçük bahçem",farmEmpty:"İlk ağacını dikmek için namaz kıl.",grown:"ağaç",wilted:"solmuş",rewards:"Ödül kutuları",total:"Toplam yıldız",locked:"Topla",tapOpen:"Açmak için dokun!",won1:"Bir kahve kazandın! Evine sipariş edeceğim.",won2:"Bir burger menü kazandın!",prizeTitle:"Sürpriz!"}};
 const STAR="⭐",HEART="💔",RUG="<svg class=\"rug\" viewBox=\"0 0 24 24\" aria-label=\"prayed\"><path d=\"M7 1v3M10 1v3M14 1v3M17 1v3M7 20v3M10 20v3M14 20v3M17 20v3\" stroke=\"#c9a227\" stroke-width=\"1.4\"/><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1.5\" fill=\"#1f7a5a\"/><rect x=\"7\" y=\"5\" width=\"10\" height=\"14\" rx=\"1\" fill=\"none\" stroke=\"#f2c94c\" stroke-width=\"1.2\"/><path d=\"M9 12V9.5a3 3 0 0 1 6 0V12\" fill=\"#b8323c\" stroke=\"#f2c94c\" stroke-width=\"1\"/><path d=\"M9 15h6\" stroke=\"#f2c94c\" stroke-width=\"1\"/></svg>",CRY="😢",KEY="siddnono_v1";
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S=Object.assign({d:{},w:{},m:{},p:{},lang:"en",seen:{}},S||{});
@@ -206,6 +213,7 @@ return `<div class="nav"><button data-act="p" data-v="-1">‹</button><b>${fmt(d
 <div class="card"><div class="dayh"><h3>${t("prayersToday")}</h3>${pts(ps,RUG,CRY)}</div>
 ${PK.map((n,i)=>{const v=r[n];const auto=v===undefined&&k<todayK()&&(k>=S.start||S.p[k]);return `<div class="pr"><span class="st">${v===1?RUG:v===0||auto?CRY:""}</span><span class="nm">${t("names")[i]}</span>
 <div class="seg"><button class="y ${v===1?"on":""}" data-act="pr" data-k="${k}" data-n="${n}" data-v="1">${t("prayed")}</button><button class="n ${v===0?"on":""}" data-act="pr" data-k="${k}" data-n="${n}" data-v="0">${t("missed")}</button></div></div>`}).join("")}</div>
+${vFarm()}
 <div class="card"><h3>${t("thisWeek")}</h3><div class="week7">${[0,1,2,3,4,5,6].map(i=>{const dk=key(add(mon,i)),s=dk>todayK()?null:pscore(dk);return `<div class="${dk===todayK()?"now":""}">${t("wd")[i]}<br>${s?RUG+s.s+"<br>"+CRY+s.h:"–"}</div>`}).join("")}</div></div>`}
 
 function bars(rows){const m=Math.max(1,...rows.map(r=>r.s+r.h));return `<div class="rows">${rows.map(r=>`<div class="r"><span>${r.l}</span><div class="track"><i class="s" style="width:${r.s/m*100}%"></i><i class="h" style="width:${r.h/m*100}%"></i></div><span>${r.a||STAR}${r.s} ${r.b||HEART}${r.h}</span></div>`).join("")}</div>`}
@@ -227,6 +235,14 @@ return `<div class="card"><div class="dayh"><h3>${t("rewards")}</h3><span class=
 if(S.opened[b.id])return `<button class="box open" data-act="box" data-v="${b.id}"><span class="prize">${b.prize}</span>${t(b.w)}</button>`;
 if(n>=b.need)return `<button class="box ready" data-act="box" data-v="${b.id}">${GIFT}${t("tapOpen")}</button>`;
 return `<div class="box">${LOCK}<span>${t("locked")} ${b.need} ${STAR}</span><span class="pb"><i style="width:${n/b.need*100}%"></i></span><span class="need">${n} / ${b.need}</span></div>`}).join("")}</div></div>`}
+const TREE='<svg viewBox="0 0 40 52"><ellipse cx="20" cy="49" rx="13" ry="3" fill="#6b4a2b"/><rect x="17.5" y="28" width="5" height="21" rx="2" fill="#8a5a2b"/><circle cx="20" cy="20" r="13" fill="#2f9e44"/><circle cx="12" cy="25" r="8" fill="#37b24d"/><circle cx="28" cy="25" r="8" fill="#37b24d"/><circle cx="16" cy="15" r="3" fill="#69db7c"/><circle cx="26" cy="22" r="2" fill="#ff6b6b"/><circle cx="14" cy="27" r="2" fill="#ff6b6b"/></svg>';
+const DEAD='<svg viewBox="0 0 40 52"><ellipse cx="20" cy="49" rx="13" ry="3" fill="#6b4a2b"/><path d="M20 49V26M20 34l-8-7M20 30l7-8M12 27l-3-6M27 22l4-4M20 26l-2-7" stroke="#7a6a58" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M9 21q-2 4 1 6M31 18q3 3 0 6M18 19q-3 2-1 5" stroke="#a0855b" stroke-width="2" fill="none"/><circle cx="11" cy="44" r="1.6" fill="#a0855b"/><circle cx="29" cy="45" r="1.6" fill="#a0855b"/></svg>';
+const SOIL='<svg viewBox="0 0 40 52"><ellipse cx="20" cy="49" rx="13" ry="3" fill="#6b4a2b" opacity=".55"/><path d="M20 48v-6M20 44q-4-3-6 0M20 43q4-3 6 0" stroke="#2f9e44" stroke-width="1.6" fill="none" opacity=".6"/></svg>';
+let lastPlant=null;
+function vFarm(){const tk=todayK();let start=S.start;const min=key(add(now(),-59));if(start<min)start=min;const cells=[];let g=0,w=0;
+for(let d=parse(start);key(d)<=tk;d=add(d,1)){const k=key(d),r=S.p[k]||{};for(const n of PK){const v=r[n];
+if(v===1){g++;cells.push(`<div class="${lastPlant===k+n?"new":""}">${TREE}</div>`)}else if(v===0||k<tk){w++;cells.push(`<div>${DEAD}</div>`)}else cells.push(`<div>${SOIL}</div>`)}}
+return `<div class="card"><div class="dayh"><h3>${t("farm")}</h3><span class="pts">🌳 ${g} ${t("grown")} &nbsp;🥀 ${w} ${t("wilted")}</span></div><div class="farm"><div class="sun"></div>${g+w?`<div class="grid">${cells.join("")}</div>`:`<div class="emptyf">${t("farmEmpty")}</div><div class="grid">${cells.join("")}</div>`}</div></div>`}
 const ICONS={today:'<path d="M12 3l2.6 5.9 6.4.6-4.9 4.3 1.5 6.3L12 16.8 6.4 20.1l1.5-6.3L3 9.5l6.4-.6z"/>',
 week:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 month:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 14h2M14 14h2M8 18h2M14 18h2"/>',
@@ -257,7 +273,7 @@ else if(act==="del"){S[s][k]=(S[s][k]||[]).filter(x=>x.id!=i);if(!S[s][k].length
 else if(act==="w")wOff+=+v;else if(act==="m")mOff+=+v;
 else if(act==="p"){pOff=Math.min(0,pOff+ +v)}
 else if(act==="sel")selDay=k;
-else if(act==="pr"){S.p[k]=S.p[k]||{};S.p[k][n]=S.p[k][n]===+v?undefined:+v;save()}
+else if(act==="pr"){S.p[k]=S.p[k]||{};S.p[k][n]=S.p[k][n]===+v?undefined:+v;lastPlant=S.p[k][n]===1?k+n:null;save()}
 else if(act==="box"){const b=BOXES.find(x=>x.id===v);S.opened=S.opened||{};if(!S.opened[v]&&totalStars()<b.need)return;S.opened[v]=1;save();render();document.getElementById("modal").innerHTML=`<div class="modal"><div class="card"><div class="em" style="font-size:80px">${b.prize}</div><h2>${t("prizeTitle")}</h2><p class="msg">${t(b.w)}</p><p class="msg" style="margin-top:14px">abada nono proud of you</p><button class="btn" data-act="close">${t("ok")}</button></div></div>`;return}
 else if(act==="close"){document.getElementById("modal").innerHTML="";return}
 render()});
